@@ -4,20 +4,25 @@ import ua.edu.ucu.apps.flowerstore.flower.Flower;
 
 /** Several flowers of one kind. TODO: implement. */
 public class FlowerPack {
+    private final Flower flower;
+    private final int quantity;
 
     public FlowerPack(Flower flower, int quantity) {
-        // TODO
+        if (flower == null) throw new IllegalArgumentException("Flower cannot be null");
+        if (quantity < 0) throw new IllegalArgumentException("Quantity cannot be negative");
+        this.flower = new Flower(flower);
+        this.quantity = quantity;
     }
 
     public Flower getFlower() {
-        throw new UnsupportedOperationException("TODO");
+        return new Flower(flower);
     }
 
     public int getQuantity() {
-        throw new UnsupportedOperationException("TODO");
+        return quantity;
     }
 
     public double getPrice() {
-        throw new UnsupportedOperationException("TODO");
+        return flower.getPrice() * quantity;
     }
 }

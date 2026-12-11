@@ -10,11 +10,11 @@ public class PaperDecorator extends ItemDecorator {
 
     @Override
     public double getPrice() {
-        throw new UnsupportedOperationException("TODO");
+        return super.getPrice() + 13;
     }
 
     @Override
     public String getDescription() {
-        throw new UnsupportedOperationException("TODO");
+        return super.getDescription() + ", wrapped in paper";
     }
 }

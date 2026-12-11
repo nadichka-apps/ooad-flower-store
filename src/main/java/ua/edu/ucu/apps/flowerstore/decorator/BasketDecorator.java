@@ -10,11 +10,11 @@ public class BasketDecorator extends ItemDecorator {
 
     @Override
     public double getPrice() {
-        throw new UnsupportedOperationException("TODO");
+        return super.getPrice() + 4;
     }
 
     @Override
     public String getDescription() {
-        throw new UnsupportedOperationException("TODO");
+        return super.getDescription() + ", in a basket";
     }
 }

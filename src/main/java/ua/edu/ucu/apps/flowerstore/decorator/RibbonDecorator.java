@@ -10,11 +10,11 @@ public class RibbonDecorator extends ItemDecorator {
 
     @Override
     public double getPrice() {
-        throw new UnsupportedOperationException("TODO");
+        return super.getPrice() + 40;
     }
 
     @Override
     public String getDescription() {
-        throw new UnsupportedOperationException("TODO");
+        return super.getDescription() + ", with a ribbon";
     }
 }

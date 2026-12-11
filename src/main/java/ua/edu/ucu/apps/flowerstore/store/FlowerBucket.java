@@ -7,18 +7,20 @@ import java.util.List;
  * without breaking the Law of Demeter?
  */
 public class FlowerBucket implements Item {
+    private final java.util.List<FlowerPack> packs = new java.util.ArrayList<>();
 
     public void add(FlowerPack pack) {
-        throw new UnsupportedOperationException("TODO");
+        if (pack == null) throw new IllegalArgumentException("Pack cannot be null");
+        packs.add(pack);
     }
 
     public List<FlowerPack> getPacks() {
-        throw new UnsupportedOperationException("TODO");
+        return java.util.Collections.unmodifiableList(packs);
     }
 
     @Override
     public double getPrice() {
-        throw new UnsupportedOperationException("TODO");
+        return packs.stream().mapToDouble(FlowerPack::getPrice).sum();
     }
 
     @Override
